@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN" class="mdui-theme-auto">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="referrer" content="no-referrer">
+    <title>小米互联互通服务</title>
+
+    <meta name="description" content="非小米笔记本安装补丁及小米互联服务&小米电脑管家安装包历史版本">
+    <meta name="keywords"
+        content="潘钜森,潘钜森的主页,潘钜森的博客,小米互联互通服务,小米互联服务,小米电脑管家,小米妙享,MIUI+Beta版,小米远程控制,小米应用商店,XIAOMI,XiaoMi,Xiaomi,xiaomi,MI,Mi,mi,miconnect,HyperConnect,PcContinuity,PCManager,MiAIoT,MiLink,MiRemote,MiStore,小米笔记本,补丁,历史版本,安装包">
+    <meta name="author" content="潘钜森">
+    <meta name="author-link" content="https://github.com/geoisam/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://geoisam.github.io/miconnect">
+    <meta property="og:title" content="小米互联互通服务">
+    <meta property="og:description" content="非小米笔记本安装补丁及小米互联服务&小米电脑管家安装包历史版本">
+    <meta property="og:image" content="assets/img/ic_logo_round.svg">
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://geoisam.github.io/miconnect">
+    <meta property="twitter:title" content="小米互联互通服务">
+    <meta property="twitter:description" content="非小米笔记本安装补丁及小米互联服务&小米电脑管家安装包历史版本">
+    <meta property="twitter:image" content="assets/img/ic_logo_round.svg">
+
+    <link rel="icon" href="assets/img/ic_logo_round.svg">
+
+    <script>
+        var t = localStorage.getItem("theme")
+        var mode = t === "dark" || t === "light" ? t : "auto"
+        document.documentElement.className = "mdui-theme-" + mode
+        document.documentElement.style.colorScheme = mode === "dark" ||
+            (mode === "auto" && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"
+    </script>
+
+    <link rel="stylesheet" href="https://unpkg.com/mdui@2.1.5/mdui.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script>
+        window.addEventListener("load", () => {
+            setTimeout(() => document.querySelector("#preloader")?.remove(), 321)
+        })
+    </script>
+</head>
+
+<body>
+    <!-- 预加载遮罩 -->
+    <div id="preloader" class="position-fixed overflow-hidden d-flex justify-content-center align-items-center">
+        <mdui-circular-progress></mdui-circular-progress>
+    </div>
+
+    <!-- 顶栏 -->
+    <mdui-top-app-bar id="top-bar" scroll-behavior="elevate">
+        <mdui-button-icon id="menu-btn" icon="menu--outlined"></mdui-button-icon>
+        <mdui-top-app-bar-title>小米互联互通服务</mdui-top-app-bar-title>
+        <div class="spacer"></div>
+
+        <mdui-dropdown trigger="click">
+            <div class="bar-btn" slot="trigger">
+                <mdui-tooltip placement="bottom" trigger="hover">
+                    <div slot="content">主题模式</div>
+                    <mdui-button-icon class="mode"></mdui-button-icon>
+                </mdui-tooltip>
+            </div>
+            <mdui-menu class="theme" selects="single" value="auto">
+                <mdui-menu-item class="item" value="light">浅色模式</mdui-menu-item>
+                <mdui-menu-item class="item" value="dark">深色模式</mdui-menu-item>
+                <mdui-divider></mdui-divider>
+                <mdui-menu-item class="item" value="auto">跟随系统</mdui-menu-item>
+            </mdui-menu>
+        </mdui-dropdown>
+
+        <mdui-tooltip placement="bottom" trigger="hover">
+            <div slot="content">源代码</div>
+            <mdui-button-icon class="bar-btn" href="https://github.com/geoisam/miconnect" target="_blank">
+                <mdui-icon src="assets/img/github.svg"></mdui-icon>
+            </mdui-button-icon>
+        </mdui-tooltip>
+
+        <mdui-tooltip placement="bottom" trigger="hover">
+            <div slot="content">主页</div>
+            <mdui-button-icon class="bar-btn" href="https://geoisam.github.io" target="_blank">
+                <mdui-icon src="assets/img/ic_logo_round.svg"></mdui-icon>
+            </mdui-button-icon>
+        </mdui-tooltip>
+    </mdui-top-app-bar>
+
+    <!-- 侧边导航 -->
+    <mdui-navigation-drawer id="nav-drawer" modal close-on-esc close-on-overlay-click>
+        <mdui-list>
+            <mdui-list-item icon="align_vertical_top--outlined" href="#">注意事项</mdui-list-item>
+            <mdui-list-item icon="connected_tv--outlined" href="#continuity">小米互联服务</mdui-list-item>
+            <mdui-list-item icon="connected_tv--outlined" href="#manager">小米电脑管家</mdui-list-item>
+            <mdui-list-item icon="connected_tv--outlined" href="#milink2">小米妙享</mdui-list-item>
+            <mdui-list-item icon="connected_tv--outlined" href="#milink1">MIUI+ Beta版</mdui-list-item>
+            <mdui-list-item icon="tap_and_play--outlined" href="#miremote">小米远程控制</mdui-list-item>
+            <mdui-list-item icon="store--outlined" href="#mistore">小米应用商店</mdui-list-item>
+            <mdui-list-item icon="cloud_download--outlined" href="#download">安装包及补丁</mdui-list-item>
+            <mdui-list-item icon="bookmarks--outlined" href="#referer">参考资料</mdui-list-item>
+            <mdui-list-item icon="volunteer_activism--outlined" href="#sponsor">捐赠支持</mdui-list-item>
+        </mdui-list>
+    </mdui-navigation-drawer>
+
+    <main class="content-wrapper">
+
+        <!-- 注意事项 -->
+        <section id="home">
+            <mdui-card class="content-section" style="width: 100%;">
+                <header class="section-head">
+                    <mdui-icon class="section-icon"><img src="assets/img/cloud.png" alt=""></mdui-icon>
+                    <span class="section-title">小米互联互通服务</span>
+                    <mdui-chip>完全免费</mdui-chip>
+                </header>
+                <mdui-card variant="elevated" style="width: 100%;">
+                    <div class="text-center">
+                        <img src="assets/img/patch.png" style="width: 500px;padding: 8px;" alt="补丁说明">
+                    </div>
+                    <ul>
+                        <li>
+                            小米电脑管家若安装时仍出现<strong> ⌜暂未支持本设备⌟ </strong>的提示，请检查自己的电脑是否为
+                            <strong>Arm架构</strong> 或者 <strong>x86架构</strong> 的设备，目前所有版本均只支持 Windows10
+                            系统及以上版本的 <strong>x64架构</strong> 处理器设备
+                        </li>
+                        <li>
+                            <strong>wtsapi32.dll</strong> 无法正常安装连接可以试试将注册表
+                            <strong>计算机\HKEY_CURRENT_USER\Software\SmartSharePatch</strong> 的
+                            <strong>SpoofDevice</strong> 字符串值改为 <strong>TM2425</strong> 即 REDMI Book Pro 16 2026，同理
+                            <strong>version.dll</strong> 和 <strong>msimg32.dll</strong> 添加自定义制造商伪装，见注册表
+                            <strong>计算机\HKCU\Software\SmartSharePatch\SpoofManufacturer</strong>，更多机型请自行查询
+                            <a href="https://www.mi.com/service/notebook/drivers?display=showall"
+                                target="_blank">https://www.mi.com/service/notebook/drivers</a>
+                        </li>
+                    </ul>
+                </mdui-card>
+            </mdui-card>
+        </section>
+
+        <!-- 小米互联服务 -->
+        <section id="continuity">
+            <mdui-card class="content-section" style="width: 100%;">
+                <header class="section-head">
+                    <mdui-icon class="section-icon"><img src="assets/img/connect.png" alt=""></mdui-icon>
+                    <span class="section-title">小米互联服务</span>
+                    <mdui-chip data-count="continuity"></mdui-chip>
+                </header>
+                <mdui-card variant="elevated" data-table="continuity" style="width: 100%;"></mdui-card>
+            </mdui-card>
+        </section>
+
+        <!-- 小米电脑管家 -->
+        <section id="manager">
+            <mdui-card class="content-section" style="width: 100%;">
+                <header class="section-head">
+                    <mdui-icon class="section-icon"><img src="assets/img/manager.png" alt=""></mdui-icon>
+                    <span class="section-title">小米电脑管家</span>
+                    <mdui-chip data-count="manager"></mdui-chip>
+                </header>
+                <mdui-card variant="elevated" data-table="manager" style="width: 100%;"></mdui-card>
+            </mdui-card>
+        </section>
+
+        <!-- 小米妙享 -->
+        <section id="milink2">
+            <mdui-card class="content-section" style="width: 100%;">
+                <header class="section-head">
+                    <mdui-icon class="section-icon"><img src="assets/img/connect.png" alt=""></mdui-icon>
+                    <span class="section-title">小米妙享</span>
+                    <mdui-chip data-count="milink2"></mdui-chip>
+                </header>
+                <mdui-card variant="elevated" data-table="milink2" style="width: 100%;"></mdui-card>
+            </mdui-card>
+        </section>
+
+        <!-- MIUI+ Beta版 -->
+        <section id="milink1">
+            <mdui-card class="content-section" style="width: 100%;">
+                <header class="section-head">
+                    <mdui-icon class="section-icon"><img src="assets/img/mialot.png" alt=""></mdui-icon>
+                    <span class="section-title">MIUI+ Beta版</span>
+                    <mdui-chip data-count="milink1"></mdui-chip>
+                </header>
+                <mdui-card variant="elevated" data-table="milink1" style="width: 100%;"></mdui-card>
+            </mdui-card>
+        </section>
+
+        <!-- 小米远程控制 -->
+        <section id="miremote">
+            <mdui-card class="content-section" style="width: 100%;">
+                <header class="section-head">
+                    <mdui-icon class="section-icon"><img src="assets/img/remote.png" alt=""></mdui-icon>
+                    <span class="section-title">小米远程控制</span>
+                    <mdui-chip data-count="miremote"></mdui-chip>
+                </header>
+                <mdui-card variant="elevated" data-table="miremote" style="width: 100%;"></mdui-card>
+            </mdui-card>
+        </section>
+
+        <!-- 小米应用商店 -->
+        <section id="mistore">
+            <mdui-card class="content-section" style="width: 100%;">
+                <header class="section-head">
+                    <mdui-icon class="section-icon"><img src="assets/img/store.png" alt=""></mdui-icon>
+                    <span class="section-title">小米应用商店</span>
+                    <mdui-chip data-count="mistore"></mdui-chip>
+                </header>
+                <mdui-card variant="elevated" data-table="mistore" style="width: 100%;"></mdui-card>
+            </mdui-card>
+        </section>
+
+        <!-- 安装包及补丁 -->
+        <section id="download">
+            <mdui-card class="content-section" style="width: 100%;">
+                <header class="section-head">
+                    <span class="section-title">安装包及补丁</span>
+                    <mdui-chip>分流</mdui-chip>
+                </header>
+                <mdui-card variant="elevated" data-table="download" style="width: 100%;"></mdui-card>
+            </mdui-card>
+        </section>
+
+        <!-- 参考资料 -->
+        <section id="referer">
+            <mdui-card class="content-section" style="width: 100%;">
+                <header class="section-head">
+                    <span class="section-title">参考资料</span>
+                    <mdui-chip class="pill">致谢</mdui-chip>
+                </header>
+                <mdui-card variant="elevated" data-table="referer" style="width: 100%;"></mdui-card>
+            </mdui-card>
+        </section>
+
+        <!-- 捐赠支持 -->
+        <section id="sponsor">
+            <mdui-card class="content-section">
+                <header class="section-head">
+                    <span class="section-title">微信赞赏</span>
+                    <mdui-chip>WeChat</mdui-chip>
+                </header>
+                <mdui-card class="pay-card" variant="elevated">
+                    <img src="assets/img/wechat.jpg" alt="微信赞赏码">
+                </mdui-card>
+            </mdui-card>
+            <mdui-card class="content-section">
+                <header class="section-head">
+                    <span class="section-title">支付宝赞赏</span>
+                    <mdui-chip>Alipay</mdui-chip>
+                </header>
+                <mdui-card class="pay-card" variant="elevated">
+                    <img src="assets/img/alipay.jpg" alt="支付宝赞赏码">
+                </mdui-card>
+            </mdui-card>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="text-center">
+            <div class="copyright">
+                <div>本站非小米旗下，仅收录原版安装包</div>
+                <div>Made with ❤️ by <a class="fw-bold" href="https://github.com/geoisam" target="_blank">Geoisam</a>.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部 -->
+    <mdui-fab id="back-to-top" icon="arrow_upward--outlined"></mdui-fab>
+
+    <script src="assets/js/continuity.js"></script>
+    <script src="assets/js/manager.js"></script>
+    <script src="assets/js/data.js"></script>
+    <script src="https://unpkg.com/mdui@2.1.5/mdui.global.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
